@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titel %}{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    {# Theme-unabhängige Basis (Themes können das überschreiben) #}
+    <style>
+        .contact-item a { color: inherit; text-decoration: none; }
+        .contact-item a:hover { text-decoration: underline; }
+        .icon-svg { display: inline-flex; flex-shrink: 0; }
+        .icon-svg svg { width: 1em; height: 1em; fill: currentColor; }
+    </style>
+    {% if css_inhalt %}<style>{{ css_inhalt | safe }}</style>{% endif %}
+    {% block kopf %}{% endblock %}
+</head>
+<body>
+{% block inhalt %}{% endblock %}
+</body>
+</html>

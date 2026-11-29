@@ -1,0 +1,15 @@
+[project]
+name = "cv-generator"
+version = "0.1.0"
+description = "Lebenslauf und Anschreiben aus YAML als HTML/PDF erzeugen"
+requires-python = ">=3.10"
+dependencies = [
+    "jinja2>=3.1",
+    "pydantic>=2.5",
+    "pyyaml>=6",
+    "playwright>=1.40",  # PDF-Export; Browser einmalig: uv run playwright install chromium
+]
+
+[tool.uv]
+# Anwendung, kein installierbares Paket: `uv run generate.py ...` genügt.
+package = false

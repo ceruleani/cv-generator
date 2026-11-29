@@ -1,0 +1,454 @@
+/* ═══════════════════════════════════════════════════════════════
+   Kevin Strätz · Lebenslauf-Theme "Midnight Cloud"
+   Tech-Profil für Data / Cloud Architecture:
+   dunkler Full-Bleed-Header, helles Sidebar-Panel, Timeline mit
+   Datums-Badges, Skill-Chips. Alle Farben/Maße oben in :root.
+   ═══════════════════════════════════════════════════════════════ */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap");
+
+:root {
+    /* Farben */
+    --navy:        #0b1220;
+    --navy-2:      #15284a;
+    --accent:      #22d3ee;   /* Cyan, auf dunklem Grund */
+    --accent-deep: #0e7490;   /* Cyan, auf hellem Grund (Kontrast) */
+    --indigo:      #6366f1;
+    --text:        #1e293b;
+    --muted:       #64748b;
+    --line:        #e2e8f0;
+    --panel:       #f3f6fb;
+
+    /* Maße */
+    --margin-y:    14mm;      /* oberer/unterer Seitenrand */
+    --margin-x:    14mm;      /* seitlicher Innenabstand */
+    --sidebar-w:   56mm;
+    --gap:         10mm;
+
+    /* Schriften */
+    --font-body:    "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-heading: "Plus Jakarta Sans", "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+@page {
+    size: A4;
+    margin: var(--margin-y) 0;      /* Header läuft auf Seite 1 randlos */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+    background: #fff;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 9.5pt;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+/* ─── Grundlayout ─────────────────────────────────────────── */
+
+.resume {
+    display: grid;
+    grid-template-columns:
+        var(--margin-x)
+        var(--sidebar-w)
+        var(--gap)
+        1fr
+        var(--margin-x);
+    align-items: start;
+    width: 100%;
+}
+
+/* ─── Header ──────────────────────────────────────────────── */
+
+#profil {
+    grid-column: 1 / -1;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 40mm 1fr;
+    column-gap: 9mm;
+    align-items: center;
+    padding: 12mm var(--margin-x) 11mm;
+    margin-bottom: 9mm;
+    color: #fff;
+    background:
+        radial-gradient(60mm 45mm at 92% 0%,  rgba(34, 211, 238, .28), transparent 70%),
+        radial-gradient(70mm 50mm at 0% 120%, rgba(99, 102, 241, .30), transparent 70%),
+        linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+}
+
+/* feine Akzentlinie am unteren Rand */
+#profil::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 1.2mm;
+    background: linear-gradient(90deg, var(--accent), var(--indigo));
+}
+
+.photo-container {
+    grid-row: 1 / span 2;
+    width: 40mm;
+    height: 40mm;
+}
+
+.profile-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    border-radius: 50%;
+    border: 0.9mm solid var(--accent);
+    box-shadow:
+        0 0 0 1.8mm rgba(34, 211, 238, .18),
+        0 5mm 12mm rgba(0, 0, 0, .35);
+}
+
+.name {
+    grid-column: 2;
+    align-self: end;
+    font-family: var(--font-heading);
+    font-size: 30pt;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #fff;
+}
+
+.title {
+    grid-column: 2;
+    align-self: start;
+    margin-top: 3mm;
+    font-family: var(--font-heading);
+    font-size: 10.5pt;
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+/* ohne Foto: Header ohne Fotospalte */
+#profil:not(:has(.photo-container)) { grid-template-columns: 1fr; }
+#profil:not(:has(.photo-container)) .name,
+#profil:not(:has(.photo-container)) .title { grid-column: 1; }
+
+/* ─── Sidebar ─────────────────────────────────────────────── */
+
+#sidebar {
+    grid-column: 2;
+    padding: 6mm 5.5mm 3mm;
+    background: var(--panel);
+    border: 0.25mm solid var(--line);
+    border-radius: 3mm;
+}
+
+#sidebar .resume-section { margin-bottom: 6.5mm; }
+#sidebar .resume-section:last-child { margin-bottom: 0; }
+
+#sidebar .section-title {
+    margin-bottom: 2.5mm;
+    font-family: var(--font-heading);
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+}
+
+/* Kontakt */
+.contact-list { list-style: none; }
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 2.4mm;
+    margin-bottom: 2.2mm;
+    font-size: 8.6pt;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.contact-item .icon {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 5.6mm;
+    height: 5.6mm;
+    font-size: 10.5pt;
+    line-height: 1;
+    color: #fff;
+    background: linear-gradient(135deg, var(--accent-deep), var(--indigo));
+    border-radius: 50%;
+}
+
+.contact-item span:last-child { padding-top: 0.9mm; }
+
+/* Tags (Fähigkeiten) als Chips */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.6mm;
+}
+
+.tag {
+    padding: 0.7mm 2.4mm;
+    font-size: 8.2pt;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--navy-2);
+    background: #fff;
+    border: 0.25mm solid #cbd5e1;
+    border-radius: 10mm;
+}
+
+/* Interessen / Hobbys bewusst ruhiger */
+#interessen .tag {
+    padding: 0;
+    font-weight: 400;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    border-radius: 0;
+}
+#interessen .tag:not(:last-child)::after {
+    content: "·";
+    margin-left: 1.6mm;
+    color: #94a3b8;
+}
+
+/* Skills / Sprachen mit Niveau-Balken (5 Segmente) */
+.skills-list { display: flex; flex-direction: column; gap: 3mm; }
+
+.skill-name {
+    display: block;
+    margin-bottom: 1.1mm;
+    font-size: 8.8pt;
+    font-weight: 500;
+}
+
+.skill-bar {
+    position: relative;
+    height: 1.5mm;
+    overflow: hidden;
+    background: #d5deea;
+    border-radius: 1mm;
+}
+
+.skill-progress {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-deep), var(--indigo));
+}
+
+.skill-bar::after {   /* Lücken → fünf Segmente */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        to right,
+        transparent 0,
+        transparent calc(20% - 0.9mm),
+        var(--panel) calc(20% - 0.9mm),
+        var(--panel) 20%
+    );
+}
+
+/* ─── Hauptbereich ────────────────────────────────────────── */
+
+#main { grid-column: 4; }
+
+#main .resume-section { margin-bottom: 7mm; }
+
+.section-title { break-after: avoid; }
+
+#main .section-title {
+    display: flex;
+    align-items: center;
+    gap: 3mm;
+    margin-bottom: 4mm;
+    font-family: var(--font-heading);
+    font-size: 11.5pt;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--navy);
+}
+
+#main .section-title::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 2.6mm;
+    height: 2.6mm;
+    border-radius: 0.8mm;
+    background: linear-gradient(135deg, var(--accent), var(--indigo));
+}
+
+#main .section-title::after {
+    content: "";
+    flex: 1;
+    height: 0.3mm;
+    background: linear-gradient(90deg, #cbd5e1, transparent);
+}
+
+/* Kurzprofil (falls im Template ergänzt: <section id="kurzprofil">) */
+#kurzprofil .description,
+#kurzprofil p {
+    font-size: 10pt;
+    line-height: 1.6;
+    color: var(--text);
+}
+
+/* ─── Timeline ────────────────────────────────────────────── */
+
+.timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 5.5mm;
+}
+
+.timeline::before {   /* vertikale Linie */
+    content: "";
+    position: absolute;
+    left: 1.15mm;
+    top: 2mm;
+    bottom: 2mm;
+    width: 0.35mm;
+    background: linear-gradient(180deg, var(--accent-deep), #cbd5e1 70%, transparent);
+}
+
+.timeline-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 4mm;
+    padding-left: 6.5mm;
+    break-inside: avoid;
+}
+
+.timeline-item::before {   /* Punkt */
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.3mm;
+    width: 2.6mm;
+    height: 2.6mm;
+    background: #fff;
+    border: 0.6mm solid var(--accent-deep);
+    border-radius: 50%;
+}
+
+/* aktuelle Stelle hervorheben */
+#berufserfahrung .timeline-item:first-child::before {
+    background: var(--accent);
+    border-color: var(--navy);
+    box-shadow: 0 0 0 1mm rgba(34, 211, 238, .25);
+}
+
+.timeline-body { display: contents; }
+
+.role {
+    grid-column: 1;
+    grid-row: 1;
+    font-family: var(--font-heading);
+    font-size: 11pt;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--navy);
+}
+
+.timeline-date {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    margin-top: 0.3mm;
+    padding: 0.6mm 2.6mm;
+    font-size: 7.8pt;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--accent-deep);
+    background: rgba(14, 116, 144, .09);
+    border-radius: 10mm;
+}
+
+#berufserfahrung .timeline-item:first-child .timeline-date {
+    color: #fff;
+    background: linear-gradient(135deg, var(--navy), var(--navy-2));
+}
+
+.company {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 0.4mm;
+    font-size: 9.3pt;
+    font-weight: 600;
+    color: var(--accent-deep);
+}
+
+.focus {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    font-size: 8.8pt;
+    color: var(--muted);
+}
+
+.description {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    margin-top: 1.6mm;
+    font-size: 9.2pt;
+    line-height: 1.5;
+    color: var(--text);
+    white-space: pre-line;   /* Zeilenumbrüche aus |-Blöcken übernehmen */
+}
+
+/* Optional: echte Listen, falls das Template sie ausgibt
+   <ul class="description-list"><li>…</li></ul> */
+.description-list {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    margin-top: 1.6mm;
+    list-style: none;
+    font-size: 9.2pt;
+}
+
+.description-list li {
+    position: relative;
+    padding-left: 4mm;
+    margin-bottom: 0.9mm;
+}
+
+.description-list li::before {
+    content: "";
+    position: absolute;
+    left: 0.6mm;
+    top: 1.9mm;
+    width: 1.3mm;
+    height: 1.3mm;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-deep), var(--indigo));
+}
+
+/* ─── Ausgabe ─────────────────────────────────────────────── */
+
+@media print {
+    #profil { margin-top: calc(var(--margin-y) * -1); padding-top: calc(12mm + var(--margin-y)); }
+    #sidebar { break-inside: avoid; }
+}
+
+/* Browser-Vorschau (nicht Druck) */
+@media screen {
+    body { background: #e5e7eb; padding: 8mm 0; }
+    .resume {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0 auto;
+        padding-bottom: var(--margin-y);
+        background: #fff;
+        box-shadow: 0 2mm 10mm rgba(15, 23, 42, .2);
+    }
+}

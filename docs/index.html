@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lebenslauf &amp; Anschreiben</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar">
+  <h1>Lebenslauf &amp; Anschreiben</h1>
+  <nav class="tabs" role="tablist">
+    <button data-tab="cv" class="on">Lebenslauf</button>
+    <button data-tab="brief">Anschreiben</button>
+  </nav>
+  <div class="bar-actions">
+    <label class="inline">Design <select id="style"></select></label>
+    <button id="print" class="primary">PDF speichern</button>
+  </div>
+</header>
+
+<main class="split">
+  <section class="editor" aria-label="Eingabe">
+    <div class="editor-head">
+      <div class="seg" id="mode">
+        <button data-mode="form" class="on">Formular</button>
+        <button data-mode="yaml">YAML</button>
+      </div>
+      <div class="editor-tools">
+        <button id="load-example" class="ghost">Beispiel</button>
+        <button id="clear" class="ghost">Leeren</button>
+        <button id="import" class="ghost">Import</button>
+        <button id="export" class="ghost">Export</button>
+        <input type="file" id="import-file" accept=".yaml,.yml,.txt" hidden>
+      </div>
+    </div>
+    <div id="messages" class="messages" hidden></div>
+    <div id="form" class="form"></div>
+    <textarea id="yaml" class="yaml" spellcheck="false" hidden></textarea>
+    <p class="privacy">Alle Eingaben bleiben in deinem Browser (lokal gespeichert). Es wird nichts hochgeladen.</p>
+  </section>
+
+  <section class="preview" aria-label="Vorschau">
+    <div class="preview-head">
+      <span>Vorschau</span>
+      <button id="save-html" class="ghost">HTML speichern</button>
+    </div>
+    <p class="tip">Beim Drucken im Dialog „Ziel: Als PDF speichern“ wählen und <b>Kopf- und Fußzeilen</b> sowie ggf. „Hintergrundgrafiken“ einschalten.</p>
+    <p class="tip" id="brief-tip" hidden>Das Anschreiben ist für eine A4-Seite gedacht; überlanger Text wird beim Drucken abgeschnitten.</p>
+    <div class="stage" id="stage"><iframe id="frame" title="Vorschau" sandbox="allow-same-origin allow-modals allow-popups allow-popups-to-escape-sandbox"></iframe></div>
+  </section>
+</main>
+
+<script src="vendor/js-yaml.min.js"></script>
+<script src="bundle.js"></script>
+<script src="minijinja.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block titel %}Lebenslauf – {{ persönliche_daten.name }}{% endblock %}
+
+{% block inhalt %}
+{# Sektionen werden über das Layout (sektionen.sidebar / sektionen.main) gesteuert.
+   Jeder Typ liegt als eigene Datei in templates/sections/<typ>.html. #}
+<div class="resume">
+
+    <header id="profil">
+        {% if persönliche_daten.foto %}
+        <div class="photo-container">
+            <img src="{{ persönliche_daten.foto }}" alt="Bewerbungsfoto" class="profile-photo">
+        </div>
+        {% endif %}
+        <h1 class="name">{{ persönliche_daten.name }}</h1>
+        {% set berufsbezeichnung = persönliche_daten.beruf or (daten.berufserfahrung[0].position if daten.berufserfahrung else "") %}
+        {% if berufsbezeichnung %}
+        <p class="title">{{ berufsbezeichnung }}</p>
+        {% endif %}
+    </header>
+
+    {% if sektionen.sidebar %}
+    <div id="sidebar">
+        {% for sektion in sektionen.sidebar %}
+        {% include "sections/" ~ sektion.typ ~ ".html" %}
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if sektionen.main %}
+    <main id="main">
+        {% for sektion in sektionen.main %}
+        {% include "sections/" ~ sektion.typ ~ ".html" %}
+        {% endfor %}
+    </main>
+    {% endif %}
+
+</div>
+{% endblock %}

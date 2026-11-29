@@ -1,0 +1,17 @@
+# Beispiel-Anschreiben mit frei erfundenen Daten.
+# `text` ist HTML (ein <p> pro Absatz). Die Webseite (docs/) zeigt stattdessen ein einfaches
+# Textfeld, in dem Absätze durch eine Leerzeile getrennt werden.
+
+firma: "Beispiel GmbH"
+ansprechpartner: "Erika Beispiel"
+strasse: "Beispielweg 1"
+plz_ort: "12345 Beispielstadt"
+datum: "1. Dezember 2026"
+betreff: "Bewerbung als Projektmanager (m/w/d)"
+anrede: "Sehr geehrte Frau Beispiel"
+text: |
+  <p>mit großem Interesse habe ich Ihre Stellenausschreibung für die Position als Projektmanager gelesen. Die Aufgabe, komplexe Digitalisierungsvorhaben von der Planung bis zum erfolgreichen Abschluss zu begleiten, reizt mich sehr, und ich bin überzeugt, dass meine Erfahrung gut zu Ihren Anforderungen passt.</p>
+
+  <p>In meiner aktuellen Position als Senior Projektmanager leite ich Softwareprojekte mit Teams von bis zu zwölf Personen und verantworte Budget, Termine und Qualität. Durch die Einführung agiler Methoden konnte ich die Projektlaufzeiten spürbar verkürzen. Besonders schätze ich den engen Austausch mit Fachbereichen und Geschäftsführung, denn gutes Projektmanagement lebt von klarer und transparenter Kommunikation.</p>
+
+  <p>Über die Gelegenheit, mich Ihnen in einem persönlichen Gespräch vorzustellen, freue ich mich sehr.</p>

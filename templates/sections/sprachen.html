@@ -1,0 +1,8 @@
+{% from "sections/_macros.html" import balken %}
+{% set eintraege = daten[sektion.key] %}
+{% if eintraege %}
+<section class="resume-section" id="{{ sektion.key }}" data-typ="sprachen">
+    <h2 class="section-title">{{ sektion.titel }}</h2>
+    {{ balken(eintraege, "sprache") }}
+</section>
+{% endif %}

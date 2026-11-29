@@ -1,0 +1,12 @@
+output/
+.venv/
+__pycache__/
+photos/
+node_modules/
+# persönliche Daten nicht einchecken – nur Layout und Beispiele
+data/*
+!data/layout.yaml
+!data/beispiel.yaml
+!data/anschreiben/
+data/anschreiben/*
+!data/anschreiben/beispiel.yaml

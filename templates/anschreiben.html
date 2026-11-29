@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+
+{% block titel %}Anschreiben – {{ persönliche_daten.name }}{% endblock %}
+
+{% block kopf %}
+    <style>
+        /* Spezifische Anpassungen für das Brief-Layout (Bildschirm-Ansicht) */
+        body {
+            background: #e9ebe9;
+            padding: 3rem 0;
+            display: block;
+        }
+        
+        .letter-container {
+            background: var(--paper, #ffffff);
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 5rem 4.5rem;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.04), 0 2px 10px rgba(0,0,0,0.02);
+            border-radius: 4px;
+            font-family: var(--font-sans, var(--font-body, 'Inter', sans-serif));
+            color: var(--ink, #1a1c1e);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .letter-header {
+            width: 100%;
+            margin-bottom: 4rem;
+            border-bottom: 1px solid var(--rule, #e5e8e6);
+            padding-bottom: 1.5rem;
+        }
+        
+        .sender-name {
+            font-family: var(--font-serif, var(--font-heading, Georgia, serif));
+            font-size: 2.2rem;
+            font-weight: 500;
+            color: var(--accent-deep, var(--accent, #3a4d40));
+            line-height: 1.15;
+            margin-bottom: 0.4rem;
+            letter-spacing: -0.02em;
+        }
+        
+        .sender-details {
+            font-size: 0.85rem;
+            color: var(--ink-mid, #4a5056);
+        }
+        
+        .recipient-info {
+            margin-bottom: 4rem;
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--ink, #1a1c1e);
+        }
+        
+        .letter-meta {
+            text-align: right;
+            font-size: 0.85rem;
+            color: var(--ink-light, #8a929a);
+            margin-bottom: 2.5rem;
+        }
+        
+        .letter-subject {
+            font-family: var(--font-sans, var(--font-body, 'Inter', sans-serif));
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--ink, #1a1c1e);
+            margin-bottom: 2.5rem;
+            letter-spacing: -0.01em;
+        }
+        
+        .letter-body {
+            margin-bottom: 4rem;
+            color: var(--ink, #1a1c1e);
+        }
+        
+        .letter-body p {
+            margin-bottom: 1.2rem;
+        }
+        
+        .signature-area {
+            margin-top: 2.5rem;
+        }
+        
+        /* ─── DRUCKOPTIMIERUNG (A4 - Einseitig erzwungen) ─── */
+@media print {
+            @page { 
+                size: A4; 
+                margin: 0; 
+            }
+            
+            html, body {
+                height: 100% !important;
+                overflow: hidden !important;
+                background: var(--paper, #ffffff) !important;
+            }
+            
+            body {
+                padding: 0 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            /* HIER DIE KLARE VORGABE FÜR ALLE TEXTE IM CONTAINER */
+            .letter-container, 
+            .letter-container p, 
+            .letter-container div, 
+            .letter-container li {
+                font-size: 12.5px !important; /* Spürbar kleiner als die 13.5px aus der CSS */
+                line-height: 1.5 !important;  /* Etwas kompakterer Zeilenabstand */
+            }
+            
+            .letter-container {
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                padding: 18mm 20mm 15mm 20mm !important; /* Ränder minimal verkleinert */
+                margin: 0 !important;
+                max-width: 100% !important;
+                background: transparent !important;
+                height: 100%;
+                box-sizing: border-box;
+            }
+            
+            /* Abstände im Briefkopf drastisch kürzen */
+            .letter-header {
+                margin-bottom: 2rem !important;
+                padding-bottom: 0.8rem !important;
+            }
+            
+            .recipient-info {
+                margin-bottom: 2rem !important;
+                font-size: 0.85rem !important;
+            }
+            
+            .letter-meta {
+                margin-bottom: 1.2rem !important;
+                font-size: 0.8rem !important;
+            }
+            
+            .letter-subject {
+                margin-bottom: 1.5rem !important;
+                font-size: 1rem !important; /* Betreffzeile leicht verkleinert */
+            }
+            
+            .letter-body {
+                margin-bottom: 1.5rem !important;
+            }
+            
+            .letter-body p {
+                margin-bottom: 0.8rem !important; /* Abstand ZWISCHEN den Absätzen verringert */
+            }
+            
+            .signature-area {
+                margin-top: 1.2rem !important;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block inhalt %}
+<div class="letter-container">
+
+    <!-- Absenderbereich oben -->
+    <header class="letter-header">
+        <h1 class="sender-name">{{ persönliche_daten.name }}</h1>
+        <div class="sender-details">
+            {% set pd = persönliche_daten %}
+            {% if pd.ort %}{{ pd.ort }}{% endif %}{% if pd.telefon %}{% if pd.ort %} &middot; {% endif %}{{ pd.telefon }}{% endif %}{% if pd.email %}{% if pd.ort or pd.telefon %} &middot; {% endif %}{{ pd.email }}{% endif %}
+        </div>
+    </header>
+
+    <!-- Empfängeradresse -->
+    <div class="recipient-info">
+        <strong>{{ firma }}</strong><br>
+        {% if ansprechpartner %}{{ ansprechpartner }}<br>{% endif %}
+        {{ strasse }}<br>
+        {{ plz_ort }}
+    </div>
+
+    <!-- Ort und Datum -->
+    <div class="letter-meta">
+        {{ (persönliche_daten.stadt or persönliche_daten.ort) | replace(', Bayern', '') }}, den {{ datum }}
+    </div>
+
+    <!-- Betreffzeile -->
+    <h2 class="letter-subject">{{ betreff }}</h2>
+
+    <!-- Brieftext -->
+    <div class="letter-body">
+        <p><strong>{{ anrede }},</strong></p>
+        
+        <!-- Der Text aus dem YAML wird durch den safe-Filter mit funktionierenden HTML-Absätzen gerendert -->
+        {{ text | safe }}
+        
+        <p style="margin-top: 2.5rem;">Mit freundlichen Grüßen</p>
+        
+        <div class="signature-area">
+            <strong>{{ persönliche_daten.name }}</strong>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

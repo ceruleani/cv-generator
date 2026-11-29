@@ -1,0 +1,10 @@
+{% from "sections/_macros.html" import beschreibung %}
+{% set inhalt = daten[sektion.key] %}
+{% if inhalt %}
+{# #profil ist vom Header belegt (Grid-Layout im CSS). Der Key "profil" bekommt daher die ID
+   "kurzprofil" – die steuern auch die Themes an (z. B. midnight_cloud: #kurzprofil). #}
+<section class="resume-section" id="{{ 'kurzprofil' if sektion.key == 'profil' else sektion.key }}" data-typ="text">
+    <h2 class="section-title">{{ sektion.titel }}</h2>
+    {{ beschreibung(inhalt) }}
+</section>
+{% endif %}
