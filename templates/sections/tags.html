@@ -1,0 +1,7 @@
+{% set eintraege = daten[sektion.key] %}
+{% if eintraege %}
+<section class="resume-section" id="{{ sektion.key }}" data-typ="tags">
+    <h2 class="section-title">{{ sektion.titel }}</h2>
+    <div class="tags">{% for item in eintraege %}<span class="tag">{{ item }}</span>{% endfor %}</div>
+</section>
+{% endif %}

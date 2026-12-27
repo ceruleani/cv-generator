@@ -1,0 +1,52 @@
+# Standard-Layout für alle Lebensläufe.
+#
+# Eine Personen-YAML kann dieses Layout ersetzen, indem sie selbst einen
+# kompletten Block `sektionen:` enthält (nicht nur Teile davon).
+#
+# Jede Sektion: key (Name des Datenblocks in der Personen-YAML), titel, typ.
+#
+# Verfügbare Typen (je eine Datei in templates/sections/<typ>.html):
+#   timeline  → zeitraum, position/abschluss, arbeitgeber/institution, ort,
+#               schwerpunkt, beschreibung (Text oder Liste)
+#   skills    → name + niveau (1–5)
+#   sprachen  → sprache + niveau (1–5)
+#   tags      → einfache Liste von Strings
+#   text      → ein Textabsatz (oder eine Liste von Stichpunkten)
+#   kontakt   → wird automatisch aus persönliche_daten befüllt
+#
+# Fehlt der Datenblock zu einem key, wird die Sektion übersprungen (mit Hinweis).
+
+sektionen:
+  sidebar:
+    - key: kontakt
+      titel: "Kontakt"
+      typ: kontakt
+
+    - key: faehigkeiten
+      titel: "Fähigkeiten"
+      typ: tags
+
+    - key: sprachen
+      titel: "Sprachen"
+      typ: sprachen
+
+    - key: interessen
+      titel: "Hobbys"
+      typ: tags
+
+  main:
+    - key: profil
+      titel: "Profil"
+      typ: text
+
+    - key: berufserfahrung
+      titel: "Berufserfahrung"
+      typ: timeline
+
+    - key: ausbildung
+      titel: "Ausbildung"
+      typ: timeline
+
+    - key: praktika
+      titel: "Praktika"
+      typ: timeline

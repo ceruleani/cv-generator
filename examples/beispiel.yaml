@@ -1,0 +1,84 @@
+# Beispiel-Lebenslauf mit frei erfundenen Daten.
+# Dient als Vorlage zum Kopieren und als Startwert der Webseite (docs/).
+# Das Layout steht in data/layout.yaml; hier stehen nur Inhalte.
+
+persönliche_daten:
+  name: "Max Mustermann"
+  beruf: "Projektmanager"
+  ort: "Musterstraße 12, 12345 Musterstadt"
+  stadt: "Musterstadt"            # optional: Ort für das Datum im Anschreiben
+  telefon: "0123 4567890"
+  email: "max.mustermann@example.com"
+  linkedin: "https://www.linkedin.com/in/max-mustermann"
+  linkedin_alias: "Max Mustermann"  # optional: angezeigter Name statt der langen URL
+  # foto: "photos/max.jpg"          # optional: Pfad relativ zum Projektordner
+
+profil: >
+  Projektmanager mit mehr als acht Jahren Erfahrung in der Planung und Steuerung
+  von IT- und Digitalisierungsprojekten. Ich verbinde strukturierte Arbeitsweise
+  mit klarer Kommunikation und führe Teams zuverlässig zu messbaren Ergebnissen.
+
+berufserfahrung:
+  - zeitraum: "Jan 2022 – heute"
+    position: "Senior Projektmanager"
+    arbeitgeber: "Beispiel Software GmbH"
+    ort: "Musterstadt"
+    beschreibung:
+      - "Leitung von Softwareprojekten mit einem Volumen von bis zu 1,2 Mio. € und Teams von bis zu 12 Personen"
+      - "Einführung agiler Methoden (Scrum, Kanban) und Verkürzung der Projektlaufzeiten um durchschnittlich 20 %"
+      - "Stakeholder-Management und regelmäßiges Reporting an die Geschäftsführung"
+
+  - zeitraum: "Apr 2018 – Dez 2021"
+    position: "Projektmanager"
+    arbeitgeber: "Muster Consulting AG"
+    ort: "Beispielstadt"
+    beschreibung:
+      - "Planung und Steuerung von Kundenprojekten im Bereich Prozessdigitalisierung"
+      - "Erstellung von Projektplänen, Budgets und Risikoanalysen"
+      - "Anleitung und Betreuung von Werkstudierenden"
+
+  - zeitraum: "Okt 2015 – März 2018"
+    position: "Projektassistent"
+    arbeitgeber: "Beispiel Logistik GmbH"
+    ort: "Musterstadt"
+    beschreibung: "Unterstützung der Projektleitung bei Planung, Dokumentation und Terminverfolgung."
+
+ausbildung:
+  - zeitraum: "Okt 2012 – Sept 2015"
+    abschluss: "B.Sc. Wirtschaftsinformatik"
+    institution: "Universität Beispielstadt"
+    ort: "Beispielstadt"
+    schwerpunkt: "Projekt- und Prozessmanagement"
+
+  - zeitraum: "Sept 2004 – Juni 2012"
+    abschluss: "Abitur"
+    institution: "Muster-Gymnasium"
+    ort: "Musterstadt"
+
+praktika:
+  - zeitraum: "Aug 2013 – Okt 2013"
+    position: "Praktikant"
+    arbeitgeber: "Beispiel Bank AG"
+    ort: "Beispielstadt"
+
+faehigkeiten:
+  - "Projektmanagement"
+  - "Scrum"
+  - "Kanban"
+  - "Stakeholder-Management"
+  - "Budgetplanung"
+  - "Jira"
+  - "MS Project"
+  - "Power BI"
+
+sprachen:
+  - sprache: "Deutsch"
+    niveau: 5
+  - sprache: "Englisch"
+    niveau: 4
+
+interessen:
+  - "Wandern"
+  - "Kochen"
+  - "Radfahren"
+  - "Lesen"

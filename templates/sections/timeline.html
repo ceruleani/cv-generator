@@ -1,0 +1,23 @@
+{% from "sections/_macros.html" import beschreibung %}
+{% set eintraege = daten[sektion.key] %}
+{% if eintraege %}
+<section class="resume-section" id="{{ sektion.key }}" data-typ="timeline">
+    <h2 class="section-title">{{ sektion.titel }}</h2>
+    <div class="timeline">
+        {% for eintrag in eintraege %}
+        <div class="timeline-item">
+            <div class="timeline-date">{{ eintrag.zeitraum }}</div>
+            <div class="timeline-body">
+                <h3 class="role">{{ eintrag.position or eintrag.abschluss }}</h3>
+                {% set stelle = eintrag.arbeitgeber or eintrag.institution %}
+                {% if stelle %}
+                <div class="company">{{ stelle }}{% if eintrag.ort %}, {{ eintrag.ort }}{% endif %}</div>
+                {% endif %}
+                {% if eintrag.schwerpunkt %}<div class="focus">Schwerpunkt: {{ eintrag.schwerpunkt }}</div>{% endif %}
+                {{ beschreibung(eintrag.beschreibung) }}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}

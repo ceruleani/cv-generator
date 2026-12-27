@@ -1,0 +1,20 @@
+{# Gemeinsame Bausteine für mehrere Sektionstypen. #}
+
+{% macro beschreibung(inhalt) %}
+{% if inhalt is string %}
+<p class="description">{{ inhalt | trim }}</p>
+{% elif inhalt %}
+<ul class="description-list">{% for punkt in inhalt %}<li>{{ punkt }}</li>{% endfor %}</ul>
+{% endif %}
+{% endmacro %}
+
+{% macro balken(eintraege, feld) %}
+<div class="skills-list">
+    {% for item in eintraege %}
+    <div class="skill-item">
+        <span class="skill-name">{{ item[feld] }}</span>
+        <div class="skill-bar"><div class="skill-progress" style="width: {{ item.niveau * 20 }}%;"></div></div>
+    </div>
+    {% endfor %}
+</div>
+{% endmacro %}

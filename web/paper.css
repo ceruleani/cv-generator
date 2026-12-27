@@ -1,0 +1,46 @@
+@page {size:A4; margin:0}
+html,body{height:auto;min-height:0;margin:0;padding:0;background:#dfe3e6;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{display:block;overflow-wrap:anywhere}
+.sheet,.letter-container{width:210mm;max-width:none;min-height:297mm;box-sizing:border-box;margin:0 auto 16px;background:white;border-radius:0;box-shadow:none}
+.sheet{height:297mm;display:flex;flex-direction:column;padding-bottom:11mm;position:relative}
+.sheet .resume{flex:1;min-height:0;overflow:visible;margin:0;width:100%;border-radius:0;box-shadow:none;grid-template-rows:auto minmax(0,1fr)}
+.sheet .cv-main{min-width:0;min-height:0;display:block;padding:10mm 10mm 0 7mm}
+.sheet #sidebar{min-height:0;min-width:0;padding:4mm 7mm}
+.sheet #profil{padding:9mm 7mm 5mm}
+.sheet .cv-main .resume-section{margin:0 0 4mm}
+.sheet .cv-main .resume-section:last-child{margin-bottom:0}
+.sheet .cv-main .timeline-item{padding-top:1.6mm;padding-bottom:1.6mm;column-gap:3mm}
+.sheet .cv-main .timeline-body{min-width:0;row-gap:1px}
+.sheet .cv-main .description,.sheet .cv-main .description-list{margin-top:1mm;line-height:1.43}
+.sheet .cv-main .section-title{margin-bottom:2mm}
+.sheet .timeline-date{letter-spacing:0}
+.sheet .timeline{gap:2mm}
+.sheet.next{padding:11mm 15mm 12mm}
+.sheet.next .cv-main{padding:5mm 0 0;flex:1;min-height:0}
+.sheet .running,.sheet .number{font:9pt system-ui;color:#56626a}
+.sheet .running{border-bottom:1px solid #cdd5d4;padding-bottom:2mm}
+.sheet .number{position:absolute;bottom:4mm;right:12mm}
+.sheet #profil,.sheet #sidebar,.sheet .cv-main{box-sizing:border-box}
+.sheet #sidebar .resume-section{margin-bottom:3mm}
+.sheet #sidebar .icon{font-family:Arial,sans-serif}
+.letter-container{padding:17mm 20mm 15mm;font-size:11pt;line-height:1.48}
+.letter-header,.recipient-info{margin-bottom:7mm;padding-bottom:0}
+.letter-header{padding-bottom:4mm}
+.letter-meta,.letter-subject{margin-bottom:5mm}
+.letter-body{margin:0}
+.letter-body p,.signature-area{margin:0 0 3mm}
+.letter-body p,.signature-area{break-inside:avoid}
+@media print{
+ html,body{background:white}
+ .sheet,.letter-container{margin:0}
+ .sheet{height:296.8mm;min-height:0;break-after:page}
+ .sheet:last-child{break-after:auto}
+ .letter-container{min-height:0}
+}
+.sheet .resume{align-items:stretch}
+.sheet .resume #profil{overflow:visible}
+.sheet .resume .cv-main{align-self:stretch}
+.sheet .resume #sidebar{align-self:stretch}
+.sheet #sidebar .resume-section{padding-top:4mm;margin-top:3mm}
+.sheet #sidebar .resume-section:first-child{margin-top:0;padding-top:0}
+.sheet .cv-main{display:flow-root}

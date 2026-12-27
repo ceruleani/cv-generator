@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bewerbungsstudio · Lebenslauf und Anschreiben</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar">
+  <h1><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#205948"/><path d="M10 26V9h11l5 5v12zM21 9v6h5M14 18h8m-8 4h6" fill="none" stroke="white" stroke-width="1.6" stroke-linejoin="round"/></svg>Bewerbungsstudio</h1>
+  <nav class="tabs" aria-label="Dokument">
+    <button data-tab="cv" class="on">Lebenslauf</button>
+    <button data-tab="brief">Anschreiben</button>
+  </nav>
+  <div class="bar-actions">
+    <button id="open" class="ghost">Projekt öffnen</button>
+    <input id="project-file" type="file" accept=".json" hidden>
+    <button id="backup" class="ghost">Projekt speichern</button>
+    <button id="print" class="primary" disabled>PDF speichern</button>
+  </div>
+</header>
+<div class="projects" id="legacy" hidden>Alter lokaler Entwurf gefunden.
+  <button id="recover" class="ghost">Als Datei sichern</button>
+  <button id="forget" class="ghost">Alten Entwurf löschen</button>
+</div>
+<button id="mobile" class="ghost">Vorschau anzeigen</button>
+<main class="split">
+  <section class="editor" aria-label="Eingabe">
+    <div class="editor-head">
+      <div class="seg" id="mode">
+        <button data-mode="form" class="on">Formular</button>
+        <button data-mode="design">Design</button>
+        <button data-mode="yaml">YAML</button>
+      </div>
+      <div class="editor-tools">
+        <button id="undo" class="icon" title="Rückgängig (Strg+Z)" aria-label="Rückgängig" disabled>↶</button>
+        <button id="redo" class="icon" title="Wiederholen (Strg+Y)" aria-label="Wiederholen" disabled>↷</button>
+        <details><summary>Optionen</summary><div class="menu">
+          <button id="import">YAML öffnen</button>
+          <button id="export">YAML speichern</button>
+          <button id="save-html">HTML speichern</button>
+          <button id="load-example">Beispiel laden</button>
+          <button id="clear">Dokument leeren</button>
+          <button id="reset">Sitzung leeren</button>
+        </div></details>
+        <input type="file" id="import-file" accept=".yaml,.yml,.txt" hidden>
+      </div>
+    </div>
+    <div class="scroll">
+      <div class="intro"><h2 id="heading">Lebenslauf</h2><span id="state" role="status">Beispiel</span></div>
+      <div id="letter-tools" hidden>
+        <select id="letters" aria-label="Anschreiben auswählen"></select>
+        <button id="new-letter" class="ghost">+ Neu</button>
+        <button id="duplicate" class="ghost">Kopieren</button>
+        <button id="remove-letter" class="ghost">Entfernen</button>
+      </div>
+      <div id="messages" class="messages" role="alert" hidden></div>
+      <section id="design" hidden aria-label="Design anpassen">
+        <div id="gallery" aria-label="Vorlagen mit Beispieldaten"></div>
+        <p class="tip" id="template-note"></p>
+        <p class="design-note">Für den Lebenslauf und alle Anschreiben. Mit „Projekt speichern“ sicherst du deine Auswahl.</p>
+        <div class="card">
+          <h2>Akzentfarbe</h2>
+          <div class="palette" id="palette"></div>
+          <div class="color-row">
+            <label for="accent">Eigene Farbe</label>
+            <input id="accent" type="color">
+            <output id="hex" for="accent"></output>
+            <button id="native-color" class="ghost">Vorlagenfarbe</button>
+          </div>
+          <p id="contrast" class="tip" hidden>Diese Farbe ist auf Weiß schwer lesbar. Wähle besser einen dunkleren Ton.</p>
+        </div>
+        <div class="card">
+          <h2>Schrift und Abstände</h2>
+          <label class="f">Schrift für Namen und Überschriften
+            <select id="font">
+              <option value="default">Wie in der Vorlage</option>
+              <option value="roman">Cormorant Garamond</option>
+              <option value="classic">Cormorant Garamond · Kursiv</option>
+              <option value="inter">Inter · Fett</option>
+            </select>
+          </label>
+          <label class="f">Abstand zwischen Einträgen und Absätzen
+            <select id="spacing">
+              <option value="80">Sehr kompakt · 80 %</option>
+              <option value="90">Kompakt · 90 %</option>
+              <option value="100">Standard · 100 %</option>
+              <option value="110">Locker · 110 %</option>
+              <option value="120">Großzügig · 120 %</option>
+            </select>
+          </label>
+        </div>
+        <div class="card">
+          <h2>Seitenaufteilung</h2>
+          <label class="fit-choice"><input type="checkbox" id="autoFit" checked> Kurze letzte Seite vermeiden</label>
+          <p class="tip">Der Lebenslauf erhält nur dann engere Abstände, wenn dadurch eine Seite entfällt. Die Schriftgröße bleibt gleich.</p>
+          <label class="f"><span id="side-label">Seitenleiste im Lebenslauf</span>
+            <select id="side"><option value="left">Links</option><option value="right">Rechts</option></select>
+          </label>
+          <label class="f">Seitenränder im Anschreiben
+            <select id="margin"><option value="0">Wie in der Vorlage</option><option value="15">Schmal · 15 mm</option><option value="24">Breit · 24 mm</option></select>
+          </label>
+        </div>
+        <button class="ghost" id="reset-design">Design zurücksetzen</button>
+      </section>
+      <div id="form" class="form"></div>
+      <textarea id="yaml" aria-label="YAML" class="yaml" spellcheck="false" hidden></textarea>
+      <p class="privacy">Nur lokal · Keine automatische Speicherung. Die unverschlüsselte Projektdatei enthält Lebenslauf, Foto und alle Anschreiben. YAML speichert nur das aktive Dokument ohne Foto.</p>
+    </div>
+  </section>
+  <section class="preview" aria-label="Vorschau">
+    <div class="preview-head">
+      <label class="inline">Vorlage <select id="style"></select></label>
+      <span id="status" role="status">Vorschau</span>
+      <select id="zoom" aria-label="Vergrößerung"><option value="0">Einpassen</option><option value=".6">60 %</option><option value=".8">80 %</option><option value="1">100 %</option><option value="1.25">125 %</option></select>
+    </div>
+    <div class="canvas"><div class="stage" id="stage"><iframe id="frame" title="Vorschau" sandbox="allow-same-origin allow-modals"></iframe></div></div>
+    <p id="quick-tip" class="tip">Text in der Vorschau anklicken, um ihn zu bearbeiten.</p>
+    <p class="tip">PDF-Druck · A4, 100 %, ohne Ränder und Kopf- oder Fußzeilen, mit Hintergrundgrafiken</p>
+  </section>
+</main>
+<dialog id="quick" aria-labelledby="quick-title">
+  <form method="dialog" id="quick-form">
+    <h2 id="quick-title"></h2>
+    <div id="quick-fields" class="grid"></div>
+    <footer><button type="button" class="ghost" id="cancel-edit">Abbrechen</button>
+    <button type="submit" class="primary">Übernehmen</button></footer>
+  </form>
+</dialog>
+<!--APP-->
+</body></html>
